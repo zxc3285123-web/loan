@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>주택담보대출 한도 계산기 | 대출 신호등</title>
+<meta name="description" content="지역·집값·소득으로 LTV·수도권 6억 상한·스트레스 DSR을 적용한 주담대 한도와 디딤돌·보금자리론 자격을 계산합니다.">
+<link rel="canonical" href="https://zxc3285123-web.github.io/loan/tool.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="주택담보대출 한도 계산기 | 대출 신호등">
+<meta property="og:description" content="지역·집값·소득으로 LTV·수도권 6억 상한·스트레스 DSR을 적용한 주담대 한도와 디딤돌·보금자리론 자격을 계산합니다.">
+<meta property="og:url" content="https://zxc3285123-web.github.io/loan/tool.html">
+<meta property="og:site_name" content="대출 신호등">
+<meta name="robots" content="index,follow">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%233a78c2'/><circle cx='16' cy='9' r='3.4' fill='%233aa76d'/><circle cx='16' cy='16' r='3.4' fill='%23e8a33d'/><circle cx='16' cy='23' r='3.4' fill='%23e05c5c'/></svg>">
+<style>
+:root{
+  --bg:#f3f6fa; --card:#ffffff; --ink:#1c2633; --muted:#5b6b7f;
+  --line:#dbe3ee; --brand:#3a78c2; --brand-soft:#e5eef9; --brand-deep:#275b99;
+  --go:#3aa76d; --warn:#e8a33d; --stop:#e05c5c; --stop-soft:#fdeceb; --warn-soft:#fdf3e2;
+  --radius:18px; --shadow:0 2px 14px rgba(39,91,153,.07);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic",sans-serif;
+  line-height:1.75;font-size:16px;word-break:keep-all}
+a{color:var(--brand-deep);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:820px;margin:0 auto;padding:0 16px}
+.wrap.wide{max-width:1100px}
+header.site{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+header.site .wrap{display:flex;align-items:center;gap:14px;height:60px}
+.logo{font-weight:800;font-size:18px;color:var(--ink);display:flex;align-items:center;gap:7px;white-space:nowrap}
+.logo .dots{display:inline-flex;gap:3px}
+.logo .dots i{width:8px;height:8px;border-radius:50%;display:block}
+.logo .dots i:nth-child(1){background:var(--go)}
+.logo .dots i:nth-child(2){background:var(--warn)}
+.logo .dots i:nth-child(3){background:var(--stop)}
+nav.site{margin-left:auto;display:flex;gap:14px;font-size:14px}
+nav.site a{color:var(--muted);font-weight:600;white-space:nowrap}
+main{padding:28px 0 56px}
+h1{font-size:27px;line-height:1.35;margin:0 0 10px;letter-spacing:-.4px}
+h2{font-size:20px;margin:34px 0 12px;letter-spacing:-.3px}
+h3{font-size:17px;margin:24px 0 8px}
+p{margin:0 0 14px}
+.lead{color:var(--muted);font-size:16px;margin-bottom:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:20px;box-shadow:var(--shadow);margin-bottom:16px}
+.grid{display:grid;gap:12px}
+.grid>*{min-width:0}
+.card td{white-space:normal}
+@media(min-width:640px){.grid.two{grid-template-columns:1fr 1fr}.grid.three{grid-template-columns:1fr 1fr 1fr}}
+.tbl{overflow-x:auto;margin:14px 0}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;white-space:nowrap}
+th{background:var(--brand-soft);font-weight:700;color:var(--brand-deep)}
+td:first-child,th:first-child{white-space:normal}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.src{font-size:13px;color:var(--muted);margin-top:-6px}
+.tip{background:var(--brand-soft);border-left:3px solid var(--brand);border-radius:0 10px 10px 0;
+  padding:12px 14px;margin:16px 0;font-size:15px}
+.warnbox{background:var(--warn-soft);border-left:3px solid var(--warn);border-radius:0 10px 10px 0;
+  padding:12px 14px;margin:16px 0;font-size:15px}
+.btn{display:inline-block;background:var(--brand);color:#fff;border:0;border-radius:12px;
+  padding:12px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit}
+.btn:hover{background:var(--brand-deep);text-decoration:none;color:#fff}
+.btn.ghost{background:var(--card);color:var(--brand-deep);border:1px solid var(--line)}
+.chiplinks a{display:inline-block;border:1px solid var(--line);background:var(--card);border-radius:999px;
+  padding:5px 12px;font-size:14px;margin:0 6px 8px 0;font-weight:600}
+footer.site{border-top:1px solid var(--line);background:var(--card);padding:26px 0;font-size:13px;color:var(--muted)}
+footer.site a{color:var(--muted)}
+footer.site .links{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:10px}
+.badge{display:inline-block;background:var(--brand-soft);color:var(--brand-deep);
+  border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;margin-right:5px}
+.badge.stop{background:var(--stop-soft);color:var(--stop)}
+.badge.go{background:#e6f5ec;color:#2b7f52}
+ul,ol{padding-left:20px;margin:0 0 14px}
+li{margin-bottom:5px}
+.postlist{list-style:none;padding:0}
+.postlist li{margin-bottom:12px}
+.postlist a{font-weight:700;font-size:17px}
+.postlist p{margin:2px 0 0;color:var(--muted);font-size:14px}
+.disclaimer{font-size:13px;color:var(--muted);border-top:1px dashed var(--line);padding-top:14px;margin-top:26px}
+.crumb{font-size:13px;color:var(--muted)}
+
+/* ── 계산기 ── */
+.calc{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:860px){.calc{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);
+  display:flex;flex-direction:column;gap:14px}
+.field{display:flex;flex-direction:column;gap:5px}
+.field label,.lbl{font-size:13px;font-weight:700;color:var(--muted)}
+.panel input:not([type=checkbox]),.panel select{width:100%;padding:10px 11px;border:1px solid var(--line);border-radius:11px;
+  font-size:16px;font-family:inherit;background:#fff;color:var(--ink)}
+.panel input:focus,.panel select:focus{outline:2px solid var(--brand-soft);border-color:var(--brand)}
+.unit{position:relative}.unit input{padding-right:46px!important;font-variant-numeric:tabular-nums}
+.unit span{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:13px}
+.hint{font-size:12.5px;color:var(--muted)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{font:inherit;font-size:13px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:6px 12px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.chk{display:flex;align-items:center;gap:8px;font-size:14px;padding:4px 0;cursor:pointer;color:var(--ink)!important;font-weight:500!important}
+.chk input{accent-color:var(--brand);width:16px;height:16px}
+.chk:has(input:disabled){color:var(--muted)!important;cursor:default}
+.result{display:flex;flex-direction:column;gap:16px;min-width:0}
+.hero{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.tag{font-size:12px;padding:3px 9px;border-radius:999px;background:var(--brand-soft);color:var(--brand-deep);font-weight:700}
+.tag.w{background:var(--warn-soft);color:#a8670f}
+.big{font-size:clamp(32px,6vw,44px);font-weight:800;letter-spacing:-.02em;line-height:1.15;font-variant-numeric:tabular-nums;color:var(--brand-deep)}
+.sub{color:var(--muted);margin-top:6px;font-size:14.5px}
+.kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+@media(max-width:520px){.kv{grid-template-columns:1fr 1fr}}
+.kv b{display:block;font-size:17px;font-variant-numeric:tabular-nums}
+.kv span{font-size:12.5px;color:var(--muted)}
+.gates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:600px){.gates{grid-template-columns:1fr}}
+.gate{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 15px}
+.gate.bind{border-color:var(--warn);box-shadow:inset 0 3px 0 var(--warn)}
+.gate h3{margin:0;font-size:13px;color:var(--muted)}
+.gate .v{font-size:20px;font-weight:800;margin:3px 0;font-variant-numeric:tabular-nums}
+.gate p{margin:0;font-size:12.5px;color:var(--muted)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.box h2{font-size:16px;margin:0 0 2px}
+.box .hint{margin:0 0 12px}
+.pol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media(max-width:1000px){.pol{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.pol{grid-template-columns:1fr}}
+.pc{border:1px solid var(--line);border-radius:14px;padding:13px 15px;display:flex;flex-direction:column;gap:7px;background:#fff}
+.pc.best{border-color:var(--go);box-shadow:inset 0 3px 0 var(--go)}
+.pc.off{background:#fafbfd}
+.pc .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pc h3{margin:0;font-size:14px}
+.pill{font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;white-space:nowrap;background:#e6f5ec;color:#2b7f52}
+.pill.no{background:var(--stop-soft);color:var(--stop)}
+.pc .amt{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums}
+.pc dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:12.5px}
+.pc dt{color:var(--muted)}.pc dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+.pc ul{margin:0;padding-left:16px;font-size:12.5px;color:var(--stop)}
+.pc .why{font-size:12px;color:var(--muted);margin:0}
+.pc .area{font-size:12px;margin:0;padding-top:6px;border-top:1px dashed var(--line);display:flex;justify-content:space-between;gap:8px}
+.pc .area b{color:#2b7f52}.pc .area b.no{color:var(--stop)}.pc .area span{color:var(--muted)}
+.bars{overflow-x:auto}
+.barsin{display:flex;align-items:flex-end;gap:4px;height:160px;min-width:560px;padding-top:18px;border-bottom:1px solid var(--line)}
+.b{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;cursor:pointer;border:0;background:none;padding:0;position:relative}
+.b i{display:block;width:100%;background:#bcd3ee;border-radius:3px 3px 0 0;min-height:2px}
+.b.est i{background:repeating-linear-gradient(135deg,#bcd3ee 0 4px,transparent 4px 7px);border:1px solid #bcd3ee}
+.b.on i{background:var(--brand)}
+.b.on::before{content:attr(data-v);position:absolute;top:-2px;font-size:11px;white-space:nowrap;color:var(--brand-deep);font-weight:800}
+.axis{display:flex;gap:4px;min-width:560px;margin-top:5px}
+.axis span{flex:1;text-align:center;font-size:10.5px;color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:10px;font-size:12px;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px;background:#bcd3ee}
+.legend .o{background:var(--brand)}
+.legend .e{background:repeating-linear-gradient(135deg,#bcd3ee 0 3px,transparent 3px 5px);border:1px solid #bcd3ee}
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8544439780701521" crossorigin="anonymous"></script>
+
+</head>
+<body>
+<header class="site"><div class="wrap wide">
+  <a class="logo" href="https://zxc3285123-web.github.io/loan/"><span class="dots"><i></i><i></i><i></i></span>대출 신호등</a>
+  <nav class="site">
+    <a href="https://zxc3285123-web.github.io/loan/tool.html">계산기</a>
+    <a href="https://zxc3285123-web.github.io/loan/region.html">지역별</a>
+    <a href="https://zxc3285123-web.github.io/loan/guide.html">가이드</a>
+  </nav>
+</div></header>
+<main><div class="wrap wide">
+
+<h1>주택담보대출 한도 계산기</h1>
+<p class="lead">지역·집값·소득을 넣으면 LTV, 수도권·규제지역 금액 상한, 스트레스 DSR 세 가지 한도를 모두 계산해 가장 낮은 금액을 보여 줍니다.
+디딤돌·신생아 특례·보금자리론 자격과 한도도 함께 비교합니다. 2026년 10월 규정 기준입니다.</p>
+
+<div class="calc">
+  <form class="panel" onsubmit="return false">
+    <div class="field">
+      <label for="region">주택 소재지</label>
+      <select id="region"></select>
+      <div class="hint" id="regionHint"></div>
+      <label class="chk"><input type="checkbox" id="eup"> 읍·면 지역 (도시지역 아님)</label>
+    </div>
+    <div class="field">
+      <label for="price">주택 가격 (KB시세·감정가)</label>
+      <div class="unit"><input id="price" inputmode="numeric" value="90,000"><span>만원</span></div>
+      <div class="hint" id="priceHint"></div>
+    </div>
+    <div class="field">
+      <label for="month">대출 실행 월</label>
+      <input id="month" type="month" min="2025-07" max="2027-06" value="2026-10">
+    </div>
+    <div class="field">
+      <span class="lbl" id="buyerLbl">대출 받는 사람</span>
+      <div class="seg" role="group" aria-labelledby="buyerLbl" id="buyer">
+        <button type="button" data-v="first" aria-pressed="false">생애최초</button>
+        <button type="button" data-v="none" aria-pressed="true">무주택</button>
+        <button type="button" data-v="one" aria-pressed="false">처분조건부 1주택</button>
+        <button type="button" data-v="multi" aria-pressed="false">유주택(추가 구입)</button>
+      </div>
+    </div>
+    <div class="row2">
+      <div class="field">
+        <label for="area">전용면적 (㎡)</label>
+        <div class="unit"><input id="area" inputmode="decimal" value="84"><span>㎡</span></div>
+        <div class="hint" id="areaHint"></div>
+      </div>
+      <div class="field">
+        <label for="hh">가구 유형</label>
+        <select id="hh">
+          <option value="normal">일반</option>
+          <option value="newlywed">신혼 (혼인 7년 내)</option>
+          <option value="kids2">자녀 2명 이상</option>
+          <option value="newborn">2년 내 출산·입양</option>
+          <option value="single">단독세대주 (만30세+)</option>
+        </select>
+      </div>
+    </div>
+    <div class="row2">
+      <div class="field">
+        <label for="income">연소득 (부부합산)</label>
+        <div class="unit"><input id="income" inputmode="numeric" value="7,000"><span>만원</span></div>
+      </div>
+      <div class="field">
+        <label for="asset">순자산 (부부합산)</label>
+        <div class="unit"><input id="asset" inputmode="numeric" value="30,000"><span>만원</span></div>
+      </div>
+    </div>
+    <div class="row2">
+      <div class="field">
+        <label for="debt">기존 대출 연 원리금</label>
+        <div class="unit"><input id="debt" inputmode="numeric" value="0"><span>만원</span></div>
+      </div>
+      <div class="field">
+        <span class="lbl">맞벌이</span>
+        <label class="chk"><input type="checkbox" id="dual"> 부부 모두 소득 있음</label>
+      </div>
+    </div>
+    <div class="row2">
+      <div class="field">
+        <label for="rate">은행 대출 금리</label>
+        <div class="unit"><input id="rate" inputmode="decimal" value="4.0"><span>%</span></div>
+      </div>
+      <div class="field">
+        <label for="years">만기</label>
+        <select id="years"><option>20</option><option>30</option><option selected>40</option><option>50</option></select>
+      </div>
+    </div>
+    <div class="field">
+      <span class="lbl" id="typeLbl">금리 유형</span>
+      <div class="seg" role="group" aria-labelledby="typeLbl" id="rtype">
+        <button type="button" data-v="var" aria-pressed="true">변동</button>
+        <button type="button" data-v="mix" aria-pressed="false">혼합형</button>
+        <button type="button" data-v="cyc" aria-pressed="false">주기형</button>
+        <button type="button" data-v="fix" aria-pressed="false">순수고정</button>
+      </div>
+    </div>
+  </form>
+
+  <section class="result" aria-live="polite">
+    <div class="hero">
+      <div class="tags" id="tags"></div>
+      <div class="lbl">은행 주담대 최대 한도 (추정)</div>
+      <div class="big" id="final">-</div>
+      <div class="sub" id="why"></div>
+      <div class="kv">
+        <div><b id="cash">-</b><span>필요 자기자금</span></div>
+        <div><b id="pay">-</b><span>월 상환액 (원리금균등)</span></div>
+        <div><b id="stress">-</b><span>DSR 심사 금리</span></div>
+      </div>
+    </div>
+    <div class="gates">
+      <div class="gate" id="g1"><h3>① LTV 한도</h3><div class="v" id="v1">-</div><p id="p1"></p></div>
+      <div class="gate" id="g2"><h3>② 금액 상한</h3><div class="v" id="v2">-</div><p id="p2"></p></div>
+      <div class="gate" id="g3"><h3>③ DSR 40% 한도</h3><div class="v" id="v3">-</div><p id="p3"></p></div>
+    </div>
+    <div class="box">
+      <h2>정부 정책대출과 비교</h2>
+      <p class="hint">정책대출은 DSR 대신 DTI로 심사하고 수도권 6억·4억·2억 상한이 적용되지 않습니다. 정책대출과 은행 주담대는 같은 집에 함께 받을 수 없습니다.</p>
+      <div class="pol" id="pol"></div>
+    </div>
+    <div class="box">
+      <h2>같은 조건, 대출 실행 월별 한도</h2>
+      <p class="hint">막대를 누르면 그 달 기준으로 다시 계산합니다.</p>
+      <div class="bars"><div class="barsin" id="bars"></div><div class="axis" id="axis"></div></div>
+      <div class="legend"><span><i class="o"></i>선택한 달</span><span><i></i>시행 중·지난 규정</span><span><i class="e"></i>2027년 지방 유예 종료 가정</span></div>
+    </div>
+  </section>
+</div>
+<h2>계산 방법</h2>
+<ol>
+<li><strong>LTV 한도</strong> — 집값 × 담보인정비율. 규제지역 무주택자 40%, 비규제지역 70%, 생애최초 70%(지방 80%), 수도권·규제지역 추가 구입 0%.</li>
+<li><strong>금액 상한</strong> — 수도권·규제지역 주택구입 주담대는 시가 15억 이하 6억, 25억 이하 4억, 25억 초과 2억.</li>
+<li><strong>DSR 40% 한도</strong> — 연소득의 40%에서 기존 대출 원리금을 뺀 금액으로 갚을 수 있는 최대 대출. 실제 금리에 스트레스 금리(수도권·규제 3.0%, 지방 0.75%)를 더해 계산합니다.</li>
+</ol>
+<p>세 금액 중 가장 작은 값이 최종 한도입니다. 자세한 설명은 <a href="https://zxc3285123-web.github.io/loan/guide/final-limit.html">주담대 최종 한도는 이렇게 정해집니다</a>를 참고하세요.</p>
+<h2>지역별 규제 한눈에 보기</h2>
+<p class="chiplinks"><a href="https://zxc3285123-web.github.io/loan/region/seoul.html">서울</a> <a href="https://zxc3285123-web.github.io/loan/region/gwacheon.html">과천시</a> <a href="https://zxc3285123-web.github.io/loan/region/gwangmyeong.html">광명시</a> <a href="https://zxc3285123-web.github.io/loan/region/bundang.html">성남시 분당구</a> <a href="https://zxc3285123-web.github.io/loan/region/sujeong.html">성남시 수정구</a> <a href="https://zxc3285123-web.github.io/loan/region/jungwon.html">성남시 중원구</a> <a href="https://zxc3285123-web.github.io/loan/region/yeongtong.html">수원시 영통구</a> <a href="https://zxc3285123-web.github.io/loan/region/jangan.html">수원시 장안구</a> <a href="https://zxc3285123-web.github.io/loan/region/paldal.html">수원시 팔달구</a> <a href="https://zxc3285123-web.github.io/loan/region/dongan.html">안양시 동안구</a> <a href="https://zxc3285123-web.github.io/loan/region/suji.html">용인시 수지구</a> <a href="https://zxc3285123-web.github.io/loan/region/uiwang.html">의왕시</a> <a href="https://zxc3285123-web.github.io/loan/region.html">전체 지역 →</a></p>
+<div class="disclaimer">
+계산 결과는 2026년 10월 공개된 금융위원회·국토교통부 발표와 은행연합회 공시를 바탕으로 한 참고용 추정치입니다.
+실제 한도는 금융회사의 담보 평가, 방공제, 신용 심사에 따라 더 낮을 수 있습니다. 정책대출 금리는 소득·만기별 추정치이며 우대금리는 빠져 있습니다.
+</div>
+
+</div></main>
+<footer class="site"><div class="wrap wide">
+  <div class="links">
+    <a href="https://zxc3285123-web.github.io/loan/about.html">사이트 소개</a>
+    <a href="https://zxc3285123-web.github.io/loan/price.html">집값별 한도</a>
+    <a href="https://zxc3285123-web.github.io/loan/privacy.html">개인정보처리방침</a>
+    <a href="https://zxc3285123-web.github.io/loan/terms.html">이용약관</a>
+    <a href="https://zxc3285123-web.github.io/loan/contact.html">문의</a>
+  </div>
+  <div>© 2026 대출 신호등 운영자. 계산 결과는 2026년 10월 규정 기준 참고용 추정치이며 실제 대출 승인 금액과 다를 수 있습니다.
+  최종 한도는 금융회사 심사로 정해집니다.</div>
+</div></footer>
+<script>window.LOAN_DATA={"regions":[{"key":"gangnam","name":"서울 강남구","group":"서울","area":"seoul","reg_from":"always","bang":5500,"page":"seoul"},{"key":"seocho","name":"서울 서초구","group":"서울","area":"seoul","reg_from":"always","bang":5500,"page":"seoul"},{"key":"songpa","name":"서울 송파구","group":"서울","area":"seoul","reg_from":"always","bang":5500,"page":"seoul"},{"key":"yongsan","name":"서울 용산구","group":"서울","area":"seoul","reg_from":"always","bang":5500,"page":"seoul"},{"key":"gangdong","name":"서울 강동구","group":"서울","area":"seoul","reg_from":"2025-10","bang":5500,"page":"seoul"},{"key":"gangbuk","name":"서울 강북구","group":"서울","area":"seoul","reg_from":"2025-10","bang":5500,"page":"seoul"},{"key":"gangseo","name":"서울 강서구","group":"서울","area":"seoul","reg_from":"2025-10","bang":5500,"page":"seoul"},{"key":"gwanak","name":"서울 관악구","group":"서울","area":"seoul","reg_from":"2025-10","bang":5500,"page":"seoul"},{"key":"gwangjin","name":"서울 광진구","group":"서울","area":"seoul","reg_from":"2025-10","bang":5500,"page":"seoul"},{"key":"guro","name":"서울 구로구","group":"서울","area":"seoul","reg_from":"2025-10","bang":5500,"page":"seoul"},{"key":"geumcheon","name":"서울 금천구","group":"서울","area":"seoul","reg_from":"2025-10","bang":5500,"page":"seoul"},{"key":"nowon","name":"서울 노원구","group":"서울","area":"seoul","reg_from":"2025-10","bang":5500,"page":"seoul"},{"key":"dobong","name":"서울 도봉구","group":"서울","area":"seoul","reg_from":"2025-10","bang":5500,"page":"seoul"},{"key":"dongdaemun","name":"서울 동대문구","group":"서울","area":"seoul","reg_from":"2025-10","bang":5500,"page":"seoul"},{"key":"dongjak","name":"서울 동작구","group":"서울","area":"seoul","reg_from":"2025-10","bang":5500,"page":"seoul"},{"key":"mapo","name":"서울 마포구","group":"서울","area":"seoul","reg_from":"2025-10","bang":5500,"page":"seoul"},{"key":"seodaemun","name":"서울 서대문구","group":"서울","area":"seoul","reg_from":"2025-10","bang":5500,"page":"seoul"},{"key":"seongdong","name":"서울 성동구","group":"서울","area":"seoul","reg_from":"2025-10","bang":5500,"page":"seoul"},{"key":"seongbuk","name":"서울 성북구","group":"서울","area":"seoul","reg_from":"2025-10","bang":5500,"page":"seoul"},{"key":"yangcheon","name":"서울 양천구","group":"서울","area":"seoul","reg_from":"2025-10","bang":5500,"page":"seoul"},{"key":"yeongdeungpo","name":"서울 영등포구","group":"서울","area":"seoul","reg_from":"2025-10","bang":5500,"page":"seoul"},{"key":"eunpyeong","name":"서울 은평구","group":"서울","area":"seoul","reg_from":"2025-10","bang":5500,"page":"seoul"},{"key":"jongno","name":"서울 종로구","group":"서울","area":"seoul","reg_from":"2025-10","bang":5500,"page":"seoul"},{"key":"junggu","name":"서울 중구","group":"서울","area":"seoul","reg_from":"2025-10","bang":5500,"page":"seoul"},{"key":"jungnang","name":"서울 중랑구","group":"서울","area":"seoul","reg_from":"2025-10","bang":5500,"page":"seoul"},{"key":"gwacheon","name":"과천시","group":"경기 규제지역 (2025.10.16~)","area":"gyeonggi","reg_from":"2025-10","bang":4800,"page":"gwacheon"},{"key":"gwangmyeong","name":"광명시","group":"경기 규제지역 (2025.10.16~)","area":"gyeonggi","reg_from":"2025-10","bang":4800,"page":"gwangmyeong"},{"key":"bundang","name":"성남시 분당구","group":"경기 규제지역 (2025.10.16~)","area":"gyeonggi","reg_from":"2025-10","bang":4800,"page":"bundang"},{"key":"sujeong","name":"성남시 수정구","group":"경기 규제지역 (2025.10.16~)","area":"gyeonggi","reg_from":"2025-10","bang":4800,"page":"sujeong"},{"key":"jungwon","name":"성남시 중원구","group":"경기 규제지역 (2025.10.16~)","area":"gyeonggi","reg_from":"2025-10","bang":4800,"page":"jungwon"},{"key":"yeongtong","name":"수원시 영통구","group":"경기 규제지역 (2025.10.16~)","area":"gyeonggi","reg_from":"2025-10","bang":4800,"page":"yeongtong"},{"key":"jangan","name":"수원시 장안구","group":"경기 규제지역 (2025.10.16~)","area":"gyeonggi","reg_from":"2025-10","bang":4800,"page":"jangan"},{"key":"paldal","name":"수원시 팔달구","group":"경기 규제지역 (2025.10.16~)","area":"gyeonggi","reg_from":"2025-10","bang":4800,"page":"paldal"},{"key":"dongan","name":"안양시 동안구","group":"경기 규제지역 (2025.10.16~)","area":"gyeonggi","reg_from":"2025-10","bang":4800,"page":"dongan"},{"key":"suji","name":"용인시 수지구","group":"경기 규제지역 (2025.10.16~)","area":"gyeonggi","reg_from":"2025-10","bang":4800,"page":"suji"},{"key":"uiwang","name":"의왕시","group":"경기 규제지역 (2025.10.16~)","area":"gyeonggi","reg_from":"2025-10","bang":4800,"page":"uiwang"},{"key":"hanam","name":"하남시","group":"경기 규제지역 (2025.10.16~)","area":"gyeonggi","reg_from":"2025-10","bang":4800,"page":"hanam"},{"key":"dongtan","name":"화성시 동탄구","group":"경기 규제지역 (2026.7.1~)","area":"gyeonggi","reg_from":"2026-07","bang":4800,"page":"dongtan"},{"key":"giheung","name":"용인시 기흥구","group":"경기 규제지역 (2026.7.1~)","area":"gyeonggi","reg_from":"2026-07","bang":4800,"page":"giheung"},{"key":"guri","name":"구리시","group":"경기 규제지역 (2026.7.1~)","area":"gyeonggi","reg_from":"2026-07","bang":4800,"page":"guri"},{"key":"goyang","name":"고양시","group":"경기 비규제지역","area":"gyeonggi","reg_from":null,"bang":4800,"page":"gyeonggi"},{"key":"bucheon","name":"부천시","group":"경기 비규제지역","area":"gyeonggi","reg_from":null,"bang":4800,"page":"gyeonggi"},{"key":"namyangju","name":"남양주시","group":"경기 비규제지역","area":"gyeonggi","reg_from":null,"bang":4800,"page":"gyeonggi"},{"key":"uijeongbu","name":"의정부시","group":"경기 비규제지역","area":"gyeonggi","reg_from":null,"bang":4800,"page":"gyeonggi"},{"key":"gimpo","name":"김포시","group":"경기 비규제지역","area":"gyeonggi","reg_from":null,"bang":4800,"page":"gyeonggi"},{"key":"hwaseong","name":"화성시 (동탄구 외)","group":"경기 비규제지역","area":"gyeonggi","reg_from":null,"bang":4800,"page":"gyeonggi"},{"key":"cheoin","name":"용인시 처인구","group":"경기 비규제지역","area":"gyeonggi","reg_from":null,"bang":4800,"page":"gyeonggi"},{"key":"gwonseon","name":"수원시 권선구","group":"경기 비규제지역","area":"gyeonggi","reg_from":null,"bang":4800,"page":"gyeonggi"},{"key":"manan","name":"안양시 만안구","group":"경기 비규제지역","area":"gyeonggi","reg_from":null,"bang":4800,"page":"gyeonggi"},{"key":"gunpo","name":"군포시","group":"경기 비규제지역","area":"gyeonggi","reg_from":null,"bang":4800,"page":"gyeonggi"},{"key":"siheung","name":"시흥시","group":"경기 비규제지역","area":"gyeonggi","reg_from":null,"bang":4800,"page":"gyeonggi"},{"key":"ansan","name":"안산시","group":"경기 비규제지역","area":"gyeonggi","reg_from":null,"bang":2800,"page":"gyeonggi"},{"key":"paju","name":"파주시","group":"경기 비규제지역","area":"gyeonggi","reg_from":null,"bang":2800,"page":"gyeonggi"},{"key":"pyeongtaek","name":"평택시","group":"경기 비규제지역","area":"gyeonggi","reg_from":null,"bang":2800,"page":"gyeonggi"},{"key":"icheon","name":"이천시","group":"경기 비규제지역","area":"gyeonggi","reg_from":null,"bang":2800,"page":"gyeonggi"},{"key":"gwangju-gg","name":"광주시 (경기)","group":"경기 비규제지역","area":"gyeonggi","reg_from":null,"bang":2800,"page":"gyeonggi"},{"key":"osan","name":"오산시","group":"경기 비규제지역","area":"gyeonggi","reg_from":null,"bang":2500,"page":"gyeonggi"},{"key":"yangju","name":"양주시","group":"경기 비규제지역","area":"gyeonggi","reg_from":null,"bang":2500,"page":"gyeonggi"},{"key":"gg-etc","name":"경기 그 밖의 시·군","group":"경기 비규제지역","area":"gyeonggi","reg_from":null,"bang":2500,"page":"gyeonggi"},{"key":"incheon","name":"인천","group":"인천","area":"incheon","reg_from":null,"bang":4800,"page":"incheon"},{"key":"busan","name":"부산","group":"지방 (비수도권)","area":"local","reg_from":null,"bang":2800,"page":"busan"},{"key":"daegu","name":"대구","group":"지방 (비수도권)","area":"local","reg_from":null,"bang":2800,"page":"daegu"},{"key":"gwangju","name":"광주","group":"지방 (비수도권)","area":"local","reg_from":null,"bang":2800,"page":"gwangju"},{"key":"daejeon","name":"대전","group":"지방 (비수도권)","area":"local","reg_from":null,"bang":2800,"page":"daejeon"},{"key":"ulsan","name":"울산","group":"지방 (비수도권)","area":"local","reg_from":null,"bang":2800,"page":"ulsan"},{"key":"sejong","name":"세종","group":"지방 (비수도권)","area":"local","reg_from":null,"bang":4800,"page":"sejong"},{"key":"gangwon","name":"강원","group":"지방 (비수도권)","area":"local","reg_from":null,"bang":2500,"page":"gangwon"},{"key":"chungbuk","name":"충북","group":"지방 (비수도권)","area":"local","reg_from":null,"bang":2500,"page":"chungbuk"},{"key":"chungnam","name":"충남","group":"지방 (비수도권)","area":"local","reg_from":null,"bang":2500,"page":"chungnam"},{"key":"jeonbuk","name":"전북","group":"지방 (비수도권)","area":"local","reg_from":null,"bang":2500,"page":"jeonbuk"},{"key":"jeonnam","name":"전남","group":"지방 (비수도권)","area":"local","reg_from":null,"bang":2500,"page":"jeonnam"},{"key":"gyeongbuk","name":"경북","group":"지방 (비수도권)","area":"local","reg_from":null,"bang":2500,"page":"gyeongbuk"},{"key":"gyeongnam","name":"경남","group":"지방 (비수도권)","area":"local","reg_from":null,"bang":2500,"page":"gyeongnam"},{"key":"jeju","name":"제주","group":"지방 (비수도권)","area":"local","reg_from":null,"bang":2500,"page":"jeju"}],"policy":{"didimdol":{"income":{"normal":6000,"first":7000,"kids2":7000,"newlywed":8500},"price":{"normal":50000,"newlywed":60000,"kids2":60000,"single":30000},"cap":{"normal":20000,"first":24000,"newlywed":32000,"kids2":32000,"single":15000,"single_first":20000},"asset":51100,"dti":60,"max_years":30,"rate_base":[[2000,2.85],[4000,3.2],[7000,3.55],[null,3.85]]},"newborn":{"income":13000,"income_dual":20000,"price":90000,"cap":40000,"asset":51100,"dti":60,"max_years":30,"rate_base":[[2000,1.8],[4000,2.1],[6000,2.4],[8500,2.7],[10000,3.0],[13000,3.3],[15000,3.6],[null,4.2]]},"bogeum":{"income":{"normal":7000,"newborn":8000,"newlywed":8500,"kids2":9000},"price":60000,"cap":36000,"cap_first":42000,"dti":60,"dti_reg":50,"max_years":50,"rate":{"20":5.0,"30":5.1,"40":5.15,"50":5.2}},"term_add":{"10":0,"15":0.1,"20":0.2,"30":0.3}},"stress":{"capital_post":3.0,"capital_pre":1.5,"local":0.75,"local_2027":1.5},"ratio_post":{"var":1.0,"mix":0.8,"cyc":0.4,"fix":0.0},"ratio_pre":{"var":1.0,"mix":0.6,"cyc":0.3,"fix":0.0},"dsr":0.4,"cap_old":60000,"max_years_capital":30,"now":"2026-10","month_min":"2025-07","month_max":"2027-06"};</script>
+<script>/* 대출 신호등 계산기 — _build.py 가 DATA(지역·규제 수치)를 앞에 붙여 tool.html·embed.html 에 넣습니다. */
+(function(){
+const D=window.LOAN_DATA, P=D.policy;
+const $=id=>document.getElementById(id);
+const num=s=>{const v=parseFloat(String(s).replace(/[^0-9.]/g,""));return isFinite(v)?v:0};
+const R={};D.regions.forEach(r=>R[r.key]=r);
+function won(m){m=Math.max(0,Math.round(m));const e=Math.floor(m/10000),r=m%10000;if(!e)return r.toLocaleString()+"만원";return e+"억"+(r?" "+r.toLocaleString()+"만":"")+"원";}
+function eok(m){return (m/10000).toFixed(m>=100000?0:1).replace(/\.0$/,"")+"억";}
+function annuity(by,rate,yrs){const m=by/12;if(m<=0)return 0;const i=rate/100/12,n=yrs*12;return i>0?m*(1-Math.pow(1+i,-n))/i:m*n;}
+function payOf(a,rate,yrs){const i=rate/100/12,n=yrs*12;return a>0?(i>0?a*i/(1-Math.pow(1+i,-n)):a/n):0;}
+function tier(list,v){for(const [u,x] of list){if(u===null||v<=u)return x;}return list[list.length-1][1];}
+
+/* 지역 목록 */
+const sel=$("region");
+const groups={};D.regions.forEach(r=>{(groups[r.group]=groups[r.group]||[]).push(r)});
+Object.entries(groups).forEach(([g,rs])=>{const og=document.createElement("optgroup");og.label=g;
+  rs.forEach(r=>{const o=document.createElement("option");o.value=r.key;o.textContent=r.name;og.appendChild(o)});sel.appendChild(og)});
+
+let buyer="none",rtype="var";
+document.querySelectorAll(".seg").forEach(s=>s.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+  s.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));if(s.id==="buyer")buyer=b.dataset.v;else if(s.id==="rtype")rtype=b.dataset.v;run();}));
+
+/* 주소 ?r=지역&p=집값(만원)&i=소득&b=구분 */
+try{const q=new URLSearchParams(location.search);
+  if(q.get("r")&&R[q.get("r")])sel.value=q.get("r");
+  if(q.get("p"))$("price").value=(+q.get("p")).toLocaleString();
+  if(q.get("i"))$("income").value=(+q.get("i")).toLocaleString();
+  if(q.get("b")){const b=document.querySelector(`#buyer [data-v="${q.get("b")}"]`);if(b){buyer=q.get("b");document.querySelectorAll("#buyer button").forEach(x=>x.setAttribute("aria-pressed",x===b));}}
+}catch(e){}
+
+function isReg(r,ym){return r.reg_from==="always"||(r.reg_from&&ym>=r.reg_from);}
+function rules(r,ym){
+  const reg=isReg(r,ym),capArea=r.area!=="local"||reg,post=ym>="2025-10";let stress,est=false;
+  if(capArea)stress=post?D.stress.capital_post:D.stress.capital_pre;
+  else{stress=ym>="2027-01"?D.stress.local_2027:D.stress.local;est=ym>="2027-01";}
+  const ratio=(post&&capArea?D.ratio_post:D.ratio_pre);
+  return {reg,capArea,post,stress,est,ratio,maxYears:capArea?D.max_years_capital:50};
+}
+function calc(p,ym){
+  const r=R[p.region],ru=rules(r,ym);let ltv;
+  if(buyer==="first")ltv=ru.capArea?70:80;else if(buyer==="multi")ltv=ru.capArea?0:60;else ltv=ru.reg?(ru.post?40:50):70;
+  const ltvAmt=p.price*ltv/100;let cap=Infinity,capTxt="비수도권 비규제지역은 금액 상한 없음";
+  if(ru.capArea){if(!ru.post){cap=D.cap_old;capTxt="수도권·규제지역 일괄 6억원";}
+    else if(p.price<=150000){cap=60000;capTxt="시가 15억 이하 → 6억원";}
+    else if(p.price<=250000){cap=40000;capTxt="시가 15억 초과~25억 → 4억원";}
+    else{cap=20000;capTxt="시가 25억 초과 → 2억원";}}
+  const years=Math.min(p.years,ru.maxYears),sAdd=ru.stress*ru.ratio[rtype],sRate=p.rate+sAdd;
+  const dsrAmt=annuity(p.income*D.dsr-p.debt,sRate,years);
+  const fin=Math.max(0,Math.min(ltvAmt,cap,dsrAmt,p.price));
+  const bind=fin===ltvAmt?"ltv":fin===cap?"cap":"dsr";
+  return {ru,r,ltv,ltvAmt,cap,capTxt,dsrAmt,fin,bind,years,sAdd,sRate,pay:payOf(fin,p.rate,years)};
+}
+
+/* 정책대출 */
+function mk(name,reasons,cap,ltv,bang,rate,yrs,p,capTxt,dti){
+  const ltvAmt=Math.max(0,p.price*ltv/100-bang),dtiAmt=annuity(p.income*dti/100-p.debt,rate,yrs);
+  const lim=Math.max(0,Math.min(cap,ltvAmt,dtiAmt));
+  const bind=lim===cap?capTxt:lim===ltvAmt?`LTV ${ltv}%${bang?" − 방공제":""}`:`DTI ${dti}%`;
+  return {name,ok:!reasons.length,reasons,lim,rate,yrs,pay:payOf(lim,rate,yrs),bind};
+}
+function areaRule(hh,eup){return hh==="single"?(eup?70:60):(eup?100:85);}
+function policy(p,c){
+  const r=c.r,ru=c.ru,metro=r.area!=="local";
+  const hh=$("hh").value,area=num($("area").value),asset=num($("asset").value),dual=$("dual").checked;
+  const eup=!metro&&$("eup").checked,first=buyer==="first",homeless=first||buyer==="none";
+  const bang=metro?r.bang:0,ta=P.term_add,out=[];
+  { const d=P.didimdol,r2=[],yrs=Math.min(p.years,d.max_years);
+    const incLim=hh==="newlywed"?d.income.newlywed:(hh==="kids2"||first)?d.income.first:d.income.normal;
+    const priceLim=(hh==="newlywed"||hh==="kids2")?d.price.newlywed:hh==="single"?d.price.single:d.price.normal;
+    const aLim=areaRule(hh,eup);
+    const cap=hh==="single"?(first?d.cap.single_first:d.cap.single):(hh==="newlywed"||hh==="kids2")?d.cap.newlywed:first?d.cap.first:d.cap.normal;
+    if(!homeless)r2.push("무주택 세대주만 신청 가능");
+    if(p.income>incLim)r2.push(`소득 ${incLim.toLocaleString()}만원 초과`);
+    if(asset>d.asset)r2.push("순자산 5.11억 초과");
+    if(p.price>priceLim)r2.push(`주택가격 ${eok(priceLim)} 초과`);
+    if(area>aLim)r2.push(`전용 ${aLim}㎡ 초과`);
+    const rate=tier(d.rate_base,p.income)+(ta[yrs]??.3);
+    out.push({...mk("디딤돌대출",r2,cap,first&&!ru.capArea?80:70,bang,rate,yrs,p,`가구 한도 ${eok(cap)}`,d.dti),aLim,area});}
+  { const d=P.newborn,r2=[],yrs=Math.min(p.years,d.max_years),incLim=dual?d.income_dual:d.income,aLim=eup?100:85;
+    if(hh!=="newborn")r2.push("2년 내 출산·입양 가구만 해당");
+    if(!homeless)r2.push("무주택 세대주만 신청 가능");
+    if(p.income>incLim)r2.push(`소득 ${eok(incLim)} 초과`);
+    if(asset>d.asset)r2.push("순자산 5.11억 초과");
+    if(p.price>d.price)r2.push("주택가격 9억 초과");
+    if(area>aLim)r2.push(`전용 ${aLim}㎡ 초과`);
+    let base=tier(d.rate_base,p.income);if(!metro)base-=.2;
+    const rate=Math.max(1.6,base+(ta[yrs]??.3));
+    out.push({...mk("신생아 특례 디딤돌",r2,d.cap,first&&!ru.capArea?80:70,bang,rate,yrs,p,"상품 한도 4억",d.dti),aLim,area});}
+  { const d=P.bogeum,r2=[],yrs=Math.min(p.years,d.max_years);
+    const incLim=d.income[hh]||d.income.normal,cap=first?d.cap_first:d.cap;
+    if(buyer==="multi")r2.push("무주택 또는 처분조건부 1주택만 가능");
+    if(p.income>incLim)r2.push(`소득 ${incLim.toLocaleString()}만원 초과`);
+    if(p.price>d.price)r2.push("주택가격 6억 초과");
+    const ltv=first?(ru.capArea?70:80):(ru.reg?60:70);
+    out.push(mk("보금자리론",r2,cap,ltv,0,d.rate[yrs]??5.1,yrs,p,`상품 한도 ${eok(cap)}`,ru.reg?d.dti_reg:d.dti));}
+  return out;
+}
+function renderPolicy(p,c){
+  const list=[{name:"은행 주담대",ok:c.fin>0,reasons:c.fin>0?[]:["이 조건에서는 대출 불가"],lim:c.fin,rate:p.rate,yrs:c.years,pay:c.pay,
+    bind:{ltv:"LTV",cap:"금액 상한",dsr:"스트레스 DSR"}[c.bind],bank:1},...policy(p,c)];
+  const okL=list.filter(x=>x.ok&&x.lim>0).slice().sort((a,b)=>Math.round(b.lim)-Math.round(a.lim)||a.rate-b.rate);
+  const best=okL[0];
+  $("pol").innerHTML=list.map(x=>{const isBest=x===best;
+    return `<article class="pc${isBest?" best":""}${x.ok?"":" off"}">
+      <div class="top"><h3>${x.name}</h3><span class="pill${x.ok?"":" no"}">${x.ok?(isBest?"한도 최대":"신청 가능"):"자격 미달"}</span></div>
+      <div class="amt">${x.ok?won(x.lim):"-"}</div>
+      ${x.ok?`<dl><dt>금리${x.bank?"":" (추정)"}</dt><dd>${x.rate.toFixed(2)}%</dd><dt>만기</dt><dd>${x.yrs}년</dd><dt>월 상환</dt><dd>${won(x.pay)}</dd></dl><p class="why">결정 요인: ${x.bind}</p>`
+        :`<ul>${x.reasons.map(t=>`<li>${t}</li>`).join("")}</ul>`}
+      ${x.aLim?`<p class="area"><span>면적 기준 전용 ${x.aLim}㎡ 이하</span><b class="${x.area>x.aLim?"no":""}">${x.area?(x.area>x.aLim?"초과":"충족"):"-"}</b></p>`
+        :`<p class="area"><span>면적 기준</span><span>제한 없음</span></p>`}
+    </article>`}).join("");
+}
+
+const MS=[];(function(){let [y,m]=D.month_min.split("-").map(Number);const [ey,em]=D.month_max.split("-").map(Number);
+  while(y<ey||(y===ey&&m<=em)){MS.push(y+"-"+String(m).padStart(2,"0"));m++;if(m>12){m=1;y++;}}})();
+
+function fmt(el){const v=num(el.value);el.value=v?v.toLocaleString():"0";}
+["price","income","debt","asset"].forEach(id=>$(id).addEventListener("blur",e=>fmt(e.target)));
+["region","price","income","debt","rate","years","month","area","hh","asset","dual","eup"].forEach(id=>$(id).addEventListener("input",run));
+$("bars").addEventListener("click",e=>{const b=e.target.closest(".b");if(b){$("month").value=b.dataset.m;run();}});
+
+function run(){
+  let ym=$("month").value||D.now;if(ym<D.month_min)ym=D.month_min;if(ym>D.month_max)ym=D.month_max;
+  const p={region:sel.value,price:num($("price").value),income:num($("income").value),debt:num($("debt").value),rate:num($("rate").value),years:+$("years").value};
+  $("priceHint").textContent=p.price?won(p.price):"";
+  const c=calc(p,ym),ru=c.ru,r=c.r;
+  $("regionHint").textContent=ru.reg?"규제지역(조정대상·투기과열)으로 계산":(r.area!=="local"?"수도권 비규제지역으로 계산":"지방 비규제지역으로 계산")+(r.reg_from&&r.reg_from!=="always"&&!ru.reg?` · ${r.reg_from.replace("-",".")}부터 규제지역`:"");
+  const local=r.area==="local";$("eup").disabled=!local;if(!local)$("eup").checked=false;
+  const tags=[[ru.reg?"규제지역":r.area!=="local"?"수도권":"지방",0],[`LTV ${c.ltv}%`,0]];
+  if(c.years<p.years)tags.push([`만기 ${c.years}년으로 제한`,1]);
+  if(ru.est)tags.push(["2027년 규정은 가정치",1]);
+  if((buyer==="first"||buyer==="none")&&ru.capArea)tags.push(["6개월 내 전입 의무",1]);
+  $("tags").innerHTML=tags.map(([t,w])=>`<span class="tag${w?" w":""}">${t}</span>`).join("");
+  $("final").textContent=won(c.fin);
+  const names={ltv:"LTV 한도가",cap:"금액 상한이",dsr:"소득 기준 DSR 한도가"};
+  $("why").textContent=c.ltv===0?"수도권·규제지역에서 집을 보유한 채 추가로 사는 경우 주택구입 목적 주담대가 나오지 않습니다.":`세 가지 한도 중 ${names[c.bind]} 가장 낮아 이 금액이 최종 한도가 됩니다.`;
+  $("cash").textContent=won(p.price-c.fin);$("pay").textContent=won(c.pay);$("stress").textContent=c.sRate.toFixed(2)+"%";
+  $("v1").textContent=won(c.ltvAmt);$("p1").textContent=`집값 ${eok(p.price)} × ${c.ltv}%`;
+  $("v2").textContent=c.cap===Infinity?"없음":won(c.cap);$("p2").textContent=c.capTxt;
+  $("v3").textContent=won(c.dsrAmt);$("p3").textContent=`금리 ${p.rate}% + 스트레스 ${c.sAdd.toFixed(2)}%p, ${c.years}년`;
+  ["ltv","cap","dsr"].forEach((k,i)=>{const g=$("g"+(i+1));g.classList.toggle("bind",c.bind===k);});
+  const ar=num($("area").value);$("areaHint").textContent=ar?`약 ${(ar/3.3058).toFixed(1)}평`:"";
+  renderPolicy(p,c);
+  const vals=MS.map(m=>calc(p,m)),mx=Math.max(...vals.map(v=>v.fin),1);
+  $("bars").innerHTML=vals.map((v,i)=>`<button type="button" class="b${MS[i]===ym?" on":""}${v.ru.est?" est":""}" data-m="${MS[i]}" data-v="${eok(v.fin)}" aria-label="${MS[i]} ${won(v.fin)}"><i style="height:${(v.fin/mx*100).toFixed(1)}%"></i></button>`).join("");
+  $("axis").innerHTML=MS.map(m=>`<span>${m.endsWith("-01")||m===MS[0]?m.slice(2,4)+"."+m.slice(5):m.slice(5)}</span>`).join("");
+}
+window.loanRun=run;run();
+})();
+</script>
+</body>
+</html>
