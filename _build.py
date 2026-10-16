@@ -78,6 +78,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
   padding:12px 14px;margin:16px 0;font-size:15px}
 .warnbox{background:var(--warn-soft);border-left:3px solid var(--warn);border-radius:0 10px 10px 0;
   padding:12px 14px;margin:16px 0;font-size:15px}
+.notice{background:var(--warn-soft);border:1px solid #f2dcb3;border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.65;color:#5a4320;margin:14px 0}
 .btn{display:inline-block;background:var(--brand);color:#fff;border:0;border-radius:12px;
   padding:12px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit}
 .btn:hover{background:var(--brand-deep);text-decoration:none;color:#fff}
@@ -172,6 +173,11 @@ li{margin-bottom:5px}
 .legend .o{background:var(--brand)}
 .legend .e{background:repeating-linear-gradient(135deg,#bcd3ee 0 3px,transparent 3px 5px);border:1px solid #bcd3ee}
 """
+
+NOTICE = ('<div class="notice"><strong>참고용 금액입니다.</strong> 이 금액은 금융위원회·국토교통부가 정한 대출 규정'
+          '(LTV, DSR, 수도권 대출 금액 상한, 정책대출 요건)에 입력하신 조건을 넣어 계산한 추정치입니다. '
+          '실제 대출 가능 금액은 은행의 담보 평가, 신용 심사, 소득 인정 방식, 상품 조건에 따라 달라질 수 있습니다. '
+          '<strong>정확한 금액은 대출받을 은행에서 꼭 확인하세요.</strong></div>')
 
 ADS = ""
 if C.ADSENSE_CLIENT:
@@ -363,6 +369,7 @@ def calc_html():
         <div><b id="pay">-</b><span>월 상환액 (원리금균등)</span></div>
         <div><b id="stress">-</b><span>DSR 심사 금리</span></div>
       </div>
+      {NOTICE}
     </div>
     <div class="gates">
       <div class="gate" id="g1"><h3>① LTV 한도</h3><div class="v" id="v1">-</div><p id="p1"></p></div>
@@ -451,6 +458,7 @@ def build_index():
 </div>
 <p>세 한도 중 가장 낮은 <strong>{won(ex['final'])}</strong>이 최종 한도입니다(금리 4%, 변동금리, 30년).
 10·15 대책 전인 2025년 9월이었다면 <strong>{won(ex_old['final'])}</strong>까지 받을 수 있었습니다.</p>
+{NOTICE}
 
 <h2>이 계산기가 다른 점</h2>
 <div class="grid two">
@@ -617,6 +625,7 @@ def build_regions():
 <p>금리 4%, 변동금리, 40년(수도권은 30년으로 제한), 기존 대출 없음 기준입니다.</p>
 {region_example_table(r)}
 <p class="src">세 가지 한도(LTV·금액 상한·DSR) 중 가장 낮은 값. 실제 한도는 은행 심사에 따라 더 낮을 수 있습니다.</p>
+{NOTICE}
 <h2>정책대출 이용 가능 여부 (집값 기준)</h2>
 {table(["집값", "디딤돌", "신생아 특례", "보금자리론"], policy_fit_rows(prices), num_from=9)}
 <p>정책대출은 집값 외에도 소득·순자산·전용면적(디딤돌·신생아 특례는 85㎡ 이하) 요건이 있습니다.
@@ -684,6 +693,7 @@ def build_prices():
 <h2>소득별 실제 한도 (DSR 반영)</h2>
 <p>금리 4%, 변동금리, 40년(수도권 30년), 기존 대출 없음 기준입니다.</p>
 {table(["지역", "연소득 5천", "7천", "1억", "7천 생애최초"], rows)}
+{NOTICE}
 <h2>정책대출</h2>
 {table(["집값", "디딤돌", "신생아 특례", "보금자리론"], [fit], num_from=9)}
 <p>디딤돌은 일반 5억 원, 신혼·자녀 2명 이상 6억 원 이하, 신생아 특례는 9억 원 이하, 보금자리론은 6억 원 이하 주택만 대상입니다.</p>

@@ -50,6 +50,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
   padding:12px 14px;margin:16px 0;font-size:15px}
 .warnbox{background:var(--warn-soft);border-left:3px solid var(--warn);border-radius:0 10px 10px 0;
   padding:12px 14px;margin:16px 0;font-size:15px}
+.notice{background:var(--warn-soft);border:1px solid #f2dcb3;border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.65;color:#5a4320;margin:14px 0}
 .btn{display:inline-block;background:var(--brand);color:#fff;border:0;border-radius:12px;
   padding:12px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit}
 .btn:hover{background:var(--brand-deep);text-decoration:none;color:#fff}
@@ -240,6 +241,7 @@ li{margin-bottom:5px}
         <div><b id="pay">-</b><span>월 상환액 (원리금균등)</span></div>
         <div><b id="stress">-</b><span>DSR 심사 금리</span></div>
       </div>
+      <div class="notice"><strong>참고용 금액입니다.</strong> 이 금액은 금융위원회·국토교통부가 정한 대출 규정(LTV, DSR, 수도권 대출 금액 상한, 정책대출 요건)에 입력하신 조건을 넣어 계산한 추정치입니다. 실제 대출 가능 금액은 은행의 담보 평가, 신용 심사, 소득 인정 방식, 상품 조건에 따라 달라질 수 있습니다. <strong>정확한 금액은 대출받을 은행에서 꼭 확인하세요.</strong></div>
     </div>
     <div class="gates">
       <div class="gate" id="g1"><h3>① LTV 한도</h3><div class="v" id="v1">-</div><p id="p1"></p></div>
