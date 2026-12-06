@@ -33,8 +33,14 @@ function rules(r,ym){
   const reg=isReg(r,ym),capArea=r.area!=="local"||reg,post=ym>="2025-10";let stress,est=false;
   if(capArea)stress=post?D.stress.capital_post:D.stress.capital_pre;
   else{stress=ym>="2027-01"?D.stress.local_2027:D.stress.local;est=ym>="2027-01";}
-  const ratio=(post&&capArea?D.ratio_post:D.ratio_pre);
+  const ratio=((post&&capArea)||ym>="2027-01"?D.ratio_post:D.ratio_pre);
   return {reg,capArea,post,stress,est,ratio,maxYears:capArea?D.max_years_capital:50};
+}
+function stressRatio(type, period, years, ratios){
+  if(type==="fix"||((type==="mix"||type==="cyc")&&period>=5&&period*10>=years*7))return 0;
+  if(type==="var"||period<5)return 1;
+  const band=period*10<years*3?0:period*10<years*5?1:2;
+  return ratios[type][band];
 }
 function calc(p,ym){
   const r=R[p.region],ru=rules(r,ym);let ltv;
@@ -44,7 +50,7 @@ function calc(p,ym){
     else if(p.price<=150000){cap=60000;capTxt="시가 15억 이하 → 6억원";}
     else if(p.price<=250000){cap=40000;capTxt="시가 15억 초과~25억 → 4억원";}
     else{cap=20000;capTxt="시가 25억 초과 → 2억원";}}
-  const years=Math.min(p.years,ru.maxYears),sAdd=ru.stress*ru.ratio[rtype],sRate=p.rate+sAdd;
+  const years=Math.min(p.years,ru.maxYears),sAdd=ru.stress*stressRatio(rtype,p.period,years,ru.ratio),sRate=p.rate+sAdd;
   const dsrAmt=annuity(p.income*D.dsr-p.debt,sRate,years);
   const fin=Math.max(0,Math.min(ltvAmt,cap,dsrAmt,p.price));
   const bind=fin===ltvAmt?"ltv":fin===cap?"cap":"dsr";
@@ -87,12 +93,14 @@ function policy(p,c){
     const rate=Math.max(1.6,base+(ta[yrs]??.3));
     out.push({...mk("신생아 특례 디딤돌",r2,d.cap,first&&!ru.capArea?80:70,bang,rate,yrs,p,"상품 한도 4억",d.dti),aLim,area});}
   { const d=P.bogeum,r2=[],yrs=Math.min(p.years,d.max_years);
-    const incLim=d.income[hh]||d.income.normal,cap=first?d.cap_first:d.cap;
+    const incLim=d.income[hh]||d.income.normal,cap=first?d.cap_first:hh==="kids2"?d.cap_kids2:d.cap;
     if(buyer==="multi")r2.push("무주택 또는 처분조건부 1주택만 가능");
     if(p.income>incLim)r2.push(`소득 ${incLim.toLocaleString()}만원 초과`);
     if(p.price>d.price)r2.push("주택가격 6억 초과");
-    const ltv=first?(ru.capArea?70:80):(ru.reg?60:70);
-    out.push(mk("보금자리론",r2,cap,ltv,0,d.rate[yrs]??5.1,yrs,p,`상품 한도 ${eok(cap)}`,ru.reg?d.dti_reg:d.dti));}
+    const reduced=ru.reg&&!first&&!(homeless&&p.price<=d.price&&p.income<=d.income.normal);
+    const ltv=first?(ru.capArea?70:80):reduced?60:70;
+    const rate=d.rate[yrs]+(ru.reg?d.reg_rate_add:0);
+    out.push(mk("보금자리론",r2,cap,ltv,0,rate,yrs,p,`상품 한도 ${eok(cap)}`,reduced?d.dti_reg:d.dti));}
   return out;
 }
 function renderPolicy(p,c){
@@ -102,7 +110,7 @@ function renderPolicy(p,c){
   const best=okL[0];
   $("pol").innerHTML=list.map(x=>{const isBest=x===best;
     return `<article class="pc${isBest?" best":""}${x.ok?"":" off"}">
-      <div class="top"><h3>${x.name}</h3><span class="pill${x.ok?"":" no"}">${x.ok?(isBest?"한도 최대":"신청 가능"):"자격 미달"}</span></div>
+      <div class="top"><h3>${x.name}</h3><span class="pill${x.ok?"":" no"}">${x.ok?(isBest?"한도 최대":"기본 요건 충족"):"자격 미달"}</span></div>
       <div class="amt">${x.ok?won(x.lim):"-"}</div>
       ${x.ok?`<dl><dt>금리${x.bank?"":" (추정)"}</dt><dd>${x.rate.toFixed(2)}%</dd><dt>만기</dt><dd>${x.yrs}년</dd><dt>월 상환</dt><dd>${won(x.pay)}</dd></dl><p class="why">결정 요인: ${x.bind}</p>`
         :`<ul>${x.reasons.map(t=>`<li>${t}</li>`).join("")}</ul>`}
@@ -116,12 +124,13 @@ const MS=[];(function(){let [y,m]=D.month_min.split("-").map(Number);const [ey,e
 
 function fmt(el){const v=num(el.value);el.value=v?v.toLocaleString():"0";}
 ["price","income","debt","asset"].forEach(id=>$(id).addEventListener("blur",e=>fmt(e.target)));
-["region","price","income","debt","rate","years","month","area","hh","asset","dual","eup"].forEach(id=>$(id).addEventListener("input",run));
+["region","price","income","debt","rate","years","month","area","hh","asset","dual","eup","fixedPeriod"].forEach(id=>$(id).addEventListener("input",run));
 $("bars").addEventListener("click",e=>{const b=e.target.closest(".b");if(b){$("month").value=b.dataset.m;run();}});
 
 function run(){
   let ym=$("month").value||D.now;if(ym<D.month_min)ym=D.month_min;if(ym>D.month_max)ym=D.month_max;
-  const p={region:sel.value,price:num($("price").value),income:num($("income").value),debt:num($("debt").value),rate:num($("rate").value),years:+$("years").value};
+  $("fixedPeriodField").hidden=rtype!=="mix"&&rtype!=="cyc";
+  const p={period:num($("fixedPeriod").value)||5,region:sel.value,price:num($("price").value),income:num($("income").value),debt:num($("debt").value),rate:num($("rate").value),years:+$("years").value};
   $("priceHint").textContent=p.price?won(p.price):"";
   const c=calc(p,ym),ru=c.ru,r=c.r;
   $("regionHint").textContent=ru.reg?"규제지역(조정대상·투기과열)으로 계산":(r.area!=="local"?"수도권 비규제지역으로 계산":"지방 비규제지역으로 계산")+(r.reg_from&&r.reg_from!=="always"&&!ru.reg?` · ${r.reg_from.replace("-",".")}부터 규제지역`:"");

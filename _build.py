@@ -311,7 +311,8 @@ def calc_html():
         <select id="hh">
           <option value="normal">일반</option>
           <option value="newlywed">신혼 (혼인 7년 내)</option>
-          <option value="kids2">자녀 2명 이상</option>
+          <option value="kid1">미성년 자녀 1명</option>
+          <option value="kids2">미성년 자녀 2명 이상</option>
           <option value="newborn">2년 내 출산·입양</option>
           <option value="single">단독세대주 (만30세+)</option>
         </select>
@@ -344,7 +345,7 @@ def calc_html():
       </div>
       <div class="field">
         <label for="years">만기</label>
-        <select id="years"><option>20</option><option>30</option><option selected>40</option><option>50</option></select>
+        <select id="years"><option>10</option><option>15</option><option>20</option><option>30</option><option selected>40</option><option>50</option></select>
       </div>
     </div>
     <div class="field">
@@ -355,6 +356,11 @@ def calc_html():
         <button type="button" data-v="cyc" aria-pressed="false">주기형</button>
         <button type="button" data-v="fix" aria-pressed="false">순수고정</button>
       </div>
+    </div>
+    <div class="field" id="fixedPeriodField" hidden>
+      <label for="fixedPeriod">혼합형 고정기간 · 주기형 금리변동주기</label>
+      <div class="unit"><input type="number" id="fixedPeriod" min="1" max="50" value="5"><span>년</span></div>
+      <p class="hint">고정기간 또는 변동주기가 전체 만기에서 차지하는 비중에 따라 스트레스 금리가 달라집니다.</p>
     </div>
   </form>
 
@@ -378,7 +384,7 @@ def calc_html():
     </div>
     <div class="box">
       <h2>정부 정책대출과 비교</h2>
-      <p class="hint">정책대출은 DSR 대신 DTI로 심사하고 수도권 6억·4억·2억 상한이 적용되지 않습니다. 정책대출과 은행 주담대는 같은 집에 함께 받을 수 없습니다.</p>
+      <p class="hint">정책대출은 DTI와 상품별 한도를 적용합니다. 디딤돌과 보금자리론은 각각 요건을 충족하고 잔여 한도가 있으면 함께 이용할 수 있습니다. 보금자리론 금리는 2026년 12월 아낌e 기준이며, 40·50년 만기는 나이·신혼 등 별도 요건이 있습니다.</p>
       <div class="pol" id="pol"></div>
     </div>
     <div class="box">
@@ -790,7 +796,7 @@ def build_static():
 <li>금융위원회 「가계부채 관리 강화 방안」(2025.6.27)</li>
 <li>관계부처 합동 「주택시장 안정화 대책」(2025.10.15)과 대출수요 관리방안</li>
 <li>국토교통부 투기과열지구·조정대상지역 지정 공고 (2025.10.16, 2026.7.1)</li>
-<li>은행연합회 스트레스 금리 공시 (2026년 하반기)</li>
+<li><a href="https://better.fsc.go.kr/fsc_new/status/adminMap/PrvntcDetail.do?muNo=144&amp;postNo=5349&amp;stNo=11">금융위원회 스트레스 DSR 행정지도</a> (2026년 하반기)</li>
 <li>주택도시기금 디딤돌대출·신생아 특례, 한국주택금융공사 보금자리론 상품 안내</li>
 </ul>
 

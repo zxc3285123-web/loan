@@ -75,15 +75,27 @@ BY_KEY = {r["key"]: r for r in REGIONS}
 # ─────────────────────────────────────────────────────────────
 # 규제 수치
 # ─────────────────────────────────────────────────────────────
-NOW = "2026-10"            # 정적 페이지 표를 계산하는 기준 월
+NOW = "2026-12"            # 정적 페이지 표를 계산하는 기준 월
 MONTH_MIN, MONTH_MAX = "2025-07", "2027-06"
 
 DSR_LIMIT = 0.40           # 은행권 DSR
 CAP_TIERS = [(150000, 60000), (250000, 40000), (math.inf, 20000)]  # (시가 이하, 한도) 만원, 2025.10.16~
 CAP_OLD = 60000            # 2025.6.28~10.15 일괄 6억
 STRESS = {"capital_post": 3.0, "capital_pre": 1.5, "local": 0.75, "local_2027": 1.5}
-STRESS_RATIO_POST = {"var": 1.0, "mix": 0.8, "cyc": 0.4, "fix": 0.0}
-STRESS_RATIO_PRE = {"var": 1.0, "mix": 0.6, "cyc": 0.3, "fix": 0.0}
+# 고정기간/금리변동주기 비중이 30% 미만, 30~50% 미만, 50~70% 미만 순.
+STRESS_RATIO_POST = {"mix": [0.8, 0.6, 0.4], "cyc": [0.4, 0.3, 0.2]}
+STRESS_RATIO_PRE = {"mix": [0.6, 0.4, 0.2], "cyc": [0.3, 0.2, 0.1]}
+
+
+def stress_ratio(rtype, period, years, stage3):
+    if rtype == "fix" or (rtype in ("mix", "cyc") and period >= 5 and period * 10 >= years * 7):
+        return 0.0
+    if rtype == "var" or period < 5:
+        return 1.0
+    ratios = STRESS_RATIO_POST if stage3 else STRESS_RATIO_PRE
+    band = 0 if period * 10 < years * 3 else 1 if period * 10 < years * 5 else 2
+    return ratios[rtype][band]
+
 MAX_YEARS_CAPITAL = 30
 
 POLICY = {
@@ -98,9 +110,9 @@ POLICY = {
                 "dti": 60, "max_years": 30,
                 "rate_base": [(2000, 1.8), (4000, 2.1), (6000, 2.4), (8500, 2.7), (10000, 3.0),
                               (13000, 3.3), (15000, 3.6), (math.inf, 4.2)]},
-    "bogeum": {"income": {"normal": 7000, "newborn": 8000, "newlywed": 8500, "kids2": 9000},
-               "price": 60000, "cap": 36000, "cap_first": 42000, "dti": 60, "dti_reg": 50, "max_years": 50,
-               "rate": {20: 5.0, 30: 5.1, 40: 5.15, 50: 5.2}},
+    "bogeum": {"income": {"normal": 7000, "newborn": 9000, "kid1": 9000, "newlywed": 8500, "kids2": 10000},
+               "price": 60000, "cap": 36000, "cap_first": 42000, "cap_kids2": 40000, "dti": 60, "dti_reg": 50, "max_years": 50,
+               "rate": {10: 5.00, 15: 5.10, 20: 5.15, 30: 5.20, 40: 5.25, 50: 5.30}, "reg_rate_add": 0.2},
     "term_add": {10: 0, 15: 0.1, 20: 0.2, 30: 0.3},
 }
 
@@ -148,7 +160,7 @@ def bank_cap(r, price, ym=NOW):
             return cap
 
 
-def bank(r, price, income, buyer="none", rate=4.0, years=40, debt=0, rtype="var", ym=NOW):
+def bank(r, price, income, buyer="none", rate=4.0, years=40, debt=0, rtype="var", ym=NOW, period=5):
     """은행 주담대 최대 한도 (만원)"""
     cap_area = is_capital(r) or is_reg(r, ym)
     post = ym >= "2025-10"
@@ -156,8 +168,8 @@ def bank(r, price, income, buyer="none", rate=4.0, years=40, debt=0, rtype="var"
         stress = STRESS["capital_post"] if post else STRESS["capital_pre"]
     else:
         stress = STRESS["local_2027"] if ym >= "2027-01" else STRESS["local"]
-    ratio = (STRESS_RATIO_POST if post and cap_area else STRESS_RATIO_PRE)[rtype]
     yrs = min(years, MAX_YEARS_CAPITAL) if cap_area else years
+    ratio = stress_ratio(rtype, period, yrs, (post and cap_area) or ym >= "2027-01")
     ltv = bank_ltv(r, buyer, ym)
     ltv_amt = price * ltv / 100
     cap = bank_cap(r, price, ym)
