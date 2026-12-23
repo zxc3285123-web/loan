@@ -391,7 +391,7 @@ def calc_html():
       <h2>같은 조건, 대출 실행 월별 한도</h2>
       <p class="hint">막대를 누르면 그 달 기준으로 다시 계산합니다.</p>
       <div class="bars"><div class="barsin" id="bars"></div><div class="axis" id="axis"></div></div>
-      <div class="legend"><span><i class="o"></i>선택한 달</span><span><i></i>시행 중·지난 규정</span><span><i class="e"></i>2027년 지방 유예 종료 가정</span></div>
+      <div class="legend"><span><i class="o"></i>선택한 달</span><span><i></i>시행 중·지난 규정</span></div>
     </div>
   </section>
 </div>"""
@@ -805,7 +805,7 @@ def build_static():
 <ul>
 <li><strong>은행 심사</strong> — 신용점수, 소득 인정 방식, 방공제(소액임차보증금 차감) 적용 여부</li>
 <li><strong>정책대출 금리</strong> — 소득·만기별 추정치이며 우대금리는 빠져 있습니다</li>
-<li><strong>2027년 이후</strong> — 지방 스트레스 DSR 유예 종료는 가정치입니다</li>
+<li><strong>2027년</strong> — 지방 스트레스 DSR 유예는 6월 30일까지 확정, 7월 이후는 미정입니다. 1월부터 바뀌는 DSR 소득 산정(소득 급증 시 2~3년 평균)은 계산에 자동 반영하지 않습니다</li>
 </ul>
 <p>규정이 바뀌거나 오류를 발견하시면 <a href="{ROOT}/contact.html">문의</a>로 알려 주세요. 확인 후 바로 고치겠습니다.</p>
 

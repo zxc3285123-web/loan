@@ -81,7 +81,7 @@ MONTH_MIN, MONTH_MAX = "2025-07", "2027-06"
 DSR_LIMIT = 0.40           # 은행권 DSR
 CAP_TIERS = [(150000, 60000), (250000, 40000), (math.inf, 20000)]  # (시가 이하, 한도) 만원, 2025.10.16~
 CAP_OLD = 60000            # 2025.6.28~10.15 일괄 6억
-STRESS = {"capital_post": 3.0, "capital_pre": 1.5, "local": 0.75, "local_2027": 1.5}
+STRESS = {"capital_post": 3.0, "capital_pre": 1.5, "local": 0.75}
 # 고정기간/금리변동주기 비중이 30% 미만, 30~50% 미만, 50~70% 미만 순.
 STRESS_RATIO_POST = {"mix": [0.8, 0.6, 0.4], "cyc": [0.4, 0.3, 0.2]}
 STRESS_RATIO_PRE = {"mix": [0.6, 0.4, 0.2], "cyc": [0.3, 0.2, 0.1]}
@@ -167,9 +167,9 @@ def bank(r, price, income, buyer="none", rate=4.0, years=40, debt=0, rtype="var"
     if cap_area:
         stress = STRESS["capital_post"] if post else STRESS["capital_pre"]
     else:
-        stress = STRESS["local_2027"] if ym >= "2027-01" else STRESS["local"]
+        stress = STRESS["local"]   # 지방 2단계 유예: 2027.6.30까지
     yrs = min(years, MAX_YEARS_CAPITAL) if cap_area else years
-    ratio = stress_ratio(rtype, period, yrs, (post and cap_area) or ym >= "2027-01")
+    ratio = stress_ratio(rtype, period, yrs, post and cap_area)
     ltv = bank_ltv(r, buyer, ym)
     ltv_amt = price * ltv / 100
     cap = bank_cap(r, price, ym)

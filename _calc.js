@@ -32,8 +32,8 @@ function isReg(r,ym){return r.reg_from==="always"||(r.reg_from&&ym>=r.reg_from);
 function rules(r,ym){
   const reg=isReg(r,ym),capArea=r.area!=="local"||reg,post=ym>="2025-10";let stress,est=false;
   if(capArea)stress=post?D.stress.capital_post:D.stress.capital_pre;
-  else{stress=ym>="2027-01"?D.stress.local_2027:D.stress.local;est=ym>="2027-01";}
-  const ratio=((post&&capArea)||ym>="2027-01"?D.ratio_post:D.ratio_pre);
+  else stress=D.stress.local;
+  const ratio=(post&&capArea?D.ratio_post:D.ratio_pre);
   return {reg,capArea,post,stress,est,ratio,maxYears:capArea?D.max_years_capital:50};
 }
 function stressRatio(type, period, years, ratios){
@@ -67,6 +67,7 @@ function mk(name,reasons,cap,ltv,bang,rate,yrs,p,capTxt,dti){
 function areaRule(hh,eup){return hh==="single"?(eup?70:60):(eup?100:85);}
 function policy(p,c){
   const r=c.r,ru=c.ru,metro=r.area!=="local";
+  const assetLimit=$("month").value>="2027-01"?53900:51100;
   const hh=$("hh").value,area=num($("area").value),asset=num($("asset").value),dual=$("dual").checked;
   const eup=!metro&&$("eup").checked,first=buyer==="first",homeless=first||buyer==="none";
   const bang=metro?r.bang:0,ta=P.term_add,out=[];
@@ -77,7 +78,7 @@ function policy(p,c){
     const cap=hh==="single"?(first?d.cap.single_first:d.cap.single):(hh==="newlywed"||hh==="kids2")?d.cap.newlywed:first?d.cap.first:d.cap.normal;
     if(!homeless)r2.push("무주택 세대주만 신청 가능");
     if(p.income>incLim)r2.push(`소득 ${incLim.toLocaleString()}만원 초과`);
-    if(asset>d.asset)r2.push("순자산 5.11억 초과");
+    if(asset>assetLimit)r2.push("순자산 "+assetLimit/10000+"억 초과");
     if(p.price>priceLim)r2.push(`주택가격 ${eok(priceLim)} 초과`);
     if(area>aLim)r2.push(`전용 ${aLim}㎡ 초과`);
     const rate=tier(d.rate_base,p.income)+(ta[yrs]??.3);
@@ -86,7 +87,7 @@ function policy(p,c){
     if(hh!=="newborn")r2.push("2년 내 출산·입양 가구만 해당");
     if(!homeless)r2.push("무주택 세대주만 신청 가능");
     if(p.income>incLim)r2.push(`소득 ${eok(incLim)} 초과`);
-    if(asset>d.asset)r2.push("순자산 5.11억 초과");
+    if(asset>assetLimit)r2.push("순자산 "+assetLimit/10000+"억 초과");
     if(p.price>d.price)r2.push("주택가격 9억 초과");
     if(area>aLim)r2.push(`전용 ${aLim}㎡ 초과`);
     let base=tier(d.rate_base,p.income);if(!metro)base-=.2;
